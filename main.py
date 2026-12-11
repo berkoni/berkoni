@@ -1,3 +1,5 @@
+import os
+
 from fastapi import FastAPI, Depends, HTTPException, status
 from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy.orm import Session
@@ -17,7 +19,7 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-GOOGLE_MAPS_API_KEY = "AIzaSyApy6DzTLpayW21Vhy19Y3OzFvXE6dQSso"
+GOOGLE_MAPS_API_KEY = os.environ["GOOGLE_MAPS_API_KEY"]
 
 # 1. ÜNLÜ YERLER MODU VERİ HAVUZU (Famous Places Pool)
 FAMOUS_PLACES = [
